@@ -1080,6 +1080,7 @@ namespace WMS.Practice.APIs.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("EmployeeId")
+                        .IsRequired()
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
@@ -1119,8 +1120,7 @@ namespace WMS.Practice.APIs.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("EmployeeId")
-                        .IsUnique()
-                        .HasFilter("[EmployeeId] IS NOT NULL");
+                        .IsUnique();
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -1578,7 +1578,8 @@ namespace WMS.Practice.APIs.Migrations
                     b.HasOne("WMS.Practice.Domain.AggregateModels.PersonAggregate.Employee", "Employee")
                         .WithOne()
                         .HasForeignKey("WMS.Practice.Infrastructure.Identity.AppUser", "EmployeeId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Employee");
                 });
