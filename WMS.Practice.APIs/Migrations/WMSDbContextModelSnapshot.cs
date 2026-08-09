@@ -680,6 +680,43 @@ namespace WMS.Practice.APIs.Migrations
                     b.ToTable("MaterialSubLots", (string)null);
                 });
 
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.MaterialAggregate.StockLocationHistory", b =>
+                {
+                    b.Property<string>("StockLocationHistoryId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("EventDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LocationId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LotNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MaterialSubLotId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MovementType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("Quantity")
+                        .HasColumnType("float");
+
+                    b.HasKey("StockLocationHistoryId");
+
+                    b.HasIndex("LocationId");
+
+                    b.ToTable("StockLocationHistories", (string)null);
+                });
+
             modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.PersonAggregate.Customer", b =>
                 {
                     b.Property<string>("CustomerId")
@@ -1469,6 +1506,17 @@ namespace WMS.Practice.APIs.Migrations
                     b.Navigation("MaterialLot");
                 });
 
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.MaterialAggregate.StockLocationHistory", b =>
+                {
+                    b.HasOne("WMS.Practice.Domain.AggregateModels.StorageAggregate.Location", "Location")
+                        .WithMany("StockLocationHistories")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Location");
+                });
+
             modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.PersonAggregate.Employee", b =>
                 {
                     b.HasOne("WMS.Practice.Domain.AggregateModels.PersonAggregate.EmployeeClass", "EmployeeClass")
@@ -1705,6 +1753,8 @@ namespace WMS.Practice.APIs.Migrations
                     b.Navigation("Properties");
 
                     b.Navigation("ReceiptSubLots");
+
+                    b.Navigation("StockLocationHistories");
                 });
 
             modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.StorageAggregate.Warehouse", b =>
