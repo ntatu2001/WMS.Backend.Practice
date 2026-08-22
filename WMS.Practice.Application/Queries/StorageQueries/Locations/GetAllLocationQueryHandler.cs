@@ -1,4 +1,4 @@
-﻿namespace WMS.Practice.Application.Queries.StorageQueries.Locations
+namespace WMS.Practice.Application.Queries.StorageQueries.Locations
 {
     public class GetAllLocationQueryHandler : IRequestHandler<GetAllLocationQuery, QueryResult<LocationDTO>>
     {
@@ -16,22 +16,24 @@
 
         public async Task<QueryResult<LocationDTO>> Handle(GetAllLocationQuery request, CancellationToken cancellationToken)
         {
-            var locations = await _locationRepository.GetAllLocations()     
-                         ?? throw new EntityNotFoundException("Locations", "No locations found");
+            var locationsQuery = _locationRepository.QueryLocations()
+                                                      .OrderBy(l => l.LocationId);
+
+            var totalItems = await locationsQuery.CountAsync(cancellationToken);
 
             // Skip the locations on the previous page (Page is sent from Request)
             var skip = (request.Page - 1) * request.ItemsPerPage;
 
             // Find locations should be included in current page
-            var pagedLocations = locations.Skip(skip)
-                                          .Take(request.ItemsPerPage)
-                                          .ToList();
+            var pagedLocations = await locationsQuery.Skip(skip)
+                                                       .Take(request.ItemsPerPage)
+                                                       .ToListAsync(cancellationToken);
 
             var locationDTOs = _mapper.Map<List<LocationDTO>>(pagedLocations);
             await EnrichNameForLocationDTOsAsync(locationDTOs);
 
             return new QueryResult<LocationDTO>(results: locationDTOs,
-                                                totalItems: locations.Count);
+                                                totalItems: totalItems);
         }
 
         private async Task EnrichNameForLocationDTOsAsync(List<LocationDTO> locationDTOs)
