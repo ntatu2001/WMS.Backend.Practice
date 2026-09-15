@@ -84,5 +84,33 @@
             Message = ex.Message;
             Detail = ex.Errors;
         }
+
+        public ErrorResponse(SameWarehouseTransferException ex)
+        {
+            Code = "SameWarehouseTransfer";
+            Message = ex.Message;
+            Detail = new SameWarehouseTransferErrorDetail(ex.WarehouseId);
+        }
+
+        public ErrorResponse(InsufficientQuantityException ex)
+        {
+            Code = "InsufficientQuantity";
+            Message = ex.Message;
+            Detail = new InsufficientQuantityErrorDetail(ex.MaterialSubLotId, ex.Requested, ex.Available);
+        }
+
+        public ErrorResponse(InvalidTransferStatusException ex)
+        {
+            Code = "InvalidTransferStatus";
+            Message = ex.Message;
+            Detail = new InvalidTransferStatusErrorDetail(ex.TransferId, ex.CurrentStatus, ex.ExpectedStatus);
+        }
+
+        public ErrorResponse(IncompleteArrivalPlacementException ex)
+        {
+            Code = "IncompleteArrivalPlacement";
+            Message = ex.Message;
+            Detail = new IncompleteArrivalPlacementErrorDetail(ex.MissingTransferSubLotIds);
+        }
     }
 }

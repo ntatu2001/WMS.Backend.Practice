@@ -48,6 +48,9 @@ namespace WMS.Practice.Application.Mapping
             MapMaterialSubLotAdjustmentViewModel();
 
             MapMaterialByWarehouseViewModel();
+
+            MapTransferSubLotViewModel();
+            MapTransferEntryViewModel();
         }
 
         private void MapMaterialByWarehouseViewModel()
@@ -249,6 +252,17 @@ namespace WMS.Practice.Application.Mapping
         public void MapMaterialSubLotAdjustmentViewModel()
         {
             CreateMap<StockTakeSubLot, StockTakeSubLotDTO>();
+        }
+
+        public void MapTransferSubLotViewModel()
+        {
+            CreateMap<TransferSubLot, TransferSubLotDTO>();
+        }
+
+        public void MapTransferEntryViewModel()
+        {
+            CreateMap<TransferEntry, TransferEntryDTO>()
+                .ForMember(s => s.SubLots, s => s.MapFrom(s => s.SubLots));
         }
 
         #endregion

@@ -125,6 +125,8 @@ namespace WMS.Practice.APIs
             builder.Services.AddScoped<IStockTakeRepository, StockTakeRepository>();
             builder.Services.AddScoped<IStockTakeSubLotRepository, StockTakeSubLotRepository>();
 
+            builder.Services.AddScoped<ITransferOrderRepository, TransferOrderRepository>();
+
             builder.Services.AddScoped<IIssueLoggingService, IssueLoggingService>();
             builder.Services.AddScoped<IReceiptLoggingService, ReceiptLoggingService>();
             builder.Services.AddScoped<ILocationCapacityService, LocationCapacityService>();

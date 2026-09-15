@@ -10,6 +10,7 @@ namespace WMS.Practice.APIs.Realtime
         IssueChanged,
         StockTakeChanged,
         StockAdjustmentChanged,
+        TransferChanged,
         Other
     }
 }

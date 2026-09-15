@@ -48,6 +48,11 @@
         // Aggregate Models - Inventory Log Aggregate
         public DbSet<InventoryLog> InventoryLogs { get; set; }
 
+        // Aggregate Models - Transfer Aggregate
+        public DbSet<TransferOrder> TransferOrders { get; set; }
+        public DbSet<TransferEntry> TransferEntries { get; set; }
+        public DbSet<TransferSubLot> TransferSubLots { get; set; }
+
         private readonly IMediator _mediator;
         public WMSDbContext(DbContextOptions options, IMediator mediator) : base(options)
         {
@@ -102,6 +107,11 @@
 
             // Apply EF Configurations for Inventory Log Aggregate
             modelBuilder.ApplyConfiguration(new InventoryLogEntityTypeConfiguration());
+
+            // Apply EF Configurations for Transfer Aggregate
+            modelBuilder.ApplyConfiguration(new TransferOrderEntityTypeConfiguration());
+            modelBuilder.ApplyConfiguration(new TransferEntryEntityTypeConfiguration());
+            modelBuilder.ApplyConfiguration(new TransferSubLotEntityTypeConfiguration());
 
             base.OnModelCreating(modelBuilder);
         }
