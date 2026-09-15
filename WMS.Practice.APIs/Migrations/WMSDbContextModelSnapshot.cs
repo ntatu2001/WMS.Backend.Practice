@@ -1070,6 +1070,131 @@ namespace WMS.Practice.APIs.Migrations
                     b.ToTable("WarehouseProperties", (string)null);
                 });
 
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferEntry", b =>
+                {
+                    b.Property<string>("TransferEntryId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MaterialId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MaterialName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<double>("TotalQuantity")
+                        .HasColumnType("float");
+
+                    b.Property<string>("TransferId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("TransferEntryId");
+
+                    b.HasIndex("TransferId");
+
+                    b.ToTable("TransferEntries", (string)null);
+                });
+
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferOrder", b =>
+                {
+                    b.Property<string>("TransferId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DepartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FromWarehouseId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ReceivedByEmployeeId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RequestedByEmployeeId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ToWarehouseId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("TransferDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("TransferId");
+
+                    b.HasIndex("FromWarehouseId");
+
+                    b.HasIndex("ReceivedByEmployeeId");
+
+                    b.HasIndex("RequestedByEmployeeId");
+
+                    b.HasIndex("ToWarehouseId");
+
+                    b.ToTable("TransferOrders", (string)null);
+                });
+
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferSubLot", b =>
+                {
+                    b.Property<string>("TransferSubLotId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("FromLocationId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LotNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MaterialSubLotId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double>("Quantity")
+                        .HasColumnType("float");
+
+                    b.Property<string>("ToLocationId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ToMaterialSubLotId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TransferEntryId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("TransferSubLotId");
+
+                    b.HasIndex("TransferEntryId");
+
+                    b.ToTable("TransferSubLots", (string)null);
+                });
+
             modelBuilder.Entity("WMS.Practice.Infrastructure.Identity.AppRole", b =>
                 {
                     b.Property<string>("Id")
@@ -1621,6 +1746,62 @@ namespace WMS.Practice.APIs.Migrations
                     b.Navigation("Warehouse");
                 });
 
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferEntry", b =>
+                {
+                    b.HasOne("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferOrder", "TransferOrder")
+                        .WithMany("Entries")
+                        .HasForeignKey("TransferId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TransferOrder");
+                });
+
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferOrder", b =>
+                {
+                    b.HasOne("WMS.Practice.Domain.AggregateModels.StorageAggregate.Warehouse", "FromWarehouse")
+                        .WithMany()
+                        .HasForeignKey("FromWarehouseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("WMS.Practice.Domain.AggregateModels.PersonAggregate.Employee", "ReceivedByEmployee")
+                        .WithMany()
+                        .HasForeignKey("ReceivedByEmployeeId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("WMS.Practice.Domain.AggregateModels.PersonAggregate.Employee", "RequestedByEmployee")
+                        .WithMany()
+                        .HasForeignKey("RequestedByEmployeeId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("WMS.Practice.Domain.AggregateModels.StorageAggregate.Warehouse", "ToWarehouse")
+                        .WithMany()
+                        .HasForeignKey("ToWarehouseId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("FromWarehouse");
+
+                    b.Navigation("ReceivedByEmployee");
+
+                    b.Navigation("RequestedByEmployee");
+
+                    b.Navigation("ToWarehouse");
+                });
+
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferSubLot", b =>
+                {
+                    b.HasOne("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferEntry", "TransferEntry")
+                        .WithMany("SubLots")
+                        .HasForeignKey("TransferEntryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TransferEntry");
+                });
+
             modelBuilder.Entity("WMS.Practice.Infrastructure.Identity.AppUser", b =>
                 {
                     b.HasOne("WMS.Practice.Domain.AggregateModels.PersonAggregate.Employee", "Employee")
@@ -1770,6 +1951,16 @@ namespace WMS.Practice.APIs.Migrations
                     b.Navigation("Properties");
 
                     b.Navigation("StockTakes");
+                });
+
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferEntry", b =>
+                {
+                    b.Navigation("SubLots");
+                });
+
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.TransferAggregate.TransferOrder", b =>
+                {
+                    b.Navigation("Entries");
                 });
 #pragma warning restore 612, 618
         }

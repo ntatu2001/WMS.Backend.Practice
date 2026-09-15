@@ -32,6 +32,9 @@ namespace WMS.Practice.APIs.Realtime
                 ["StockTakeSubLot"] = OverviewChangeReason.StockTakeChanged,
                 ["MaterialLot"] = OverviewChangeReason.StockAdjustmentChanged,
                 ["MaterialSubLot"] = OverviewChangeReason.StockAdjustmentChanged,
+                ["TransferOrder"] = OverviewChangeReason.TransferChanged,
+                ["TransferEntry"] = OverviewChangeReason.TransferChanged,
+                ["TransferSubLot"] = OverviewChangeReason.TransferChanged,
             };
 
         // State giữa 2 pha, key theo instance DbContext. EF cấm thao tác đồng thời trên

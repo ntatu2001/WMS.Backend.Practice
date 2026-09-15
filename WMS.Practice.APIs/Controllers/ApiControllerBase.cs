@@ -52,6 +52,26 @@
                 var errorMessage = new ErrorResponse(ex);
                 return BadRequest(errorMessage);
             }
+            catch (SameWarehouseTransferException ex)
+            {
+                var errorMessage = new ErrorResponse(ex);
+                return BadRequest(errorMessage);
+            }
+            catch (InsufficientQuantityException ex)
+            {
+                var errorMessage = new ErrorResponse(ex);
+                return BadRequest(errorMessage);
+            }
+            catch (InvalidTransferStatusException ex)
+            {
+                var errorMessage = new ErrorResponse(ex);
+                return BadRequest(errorMessage);
+            }
+            catch (IncompleteArrivalPlacementException ex)
+            {
+                var errorMessage = new ErrorResponse(ex);
+                return BadRequest(errorMessage);
+            }
             catch (Exception ex)
             {
                 var errorMessage = new ErrorResponse(ex);
