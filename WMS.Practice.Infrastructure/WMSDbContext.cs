@@ -28,6 +28,7 @@
         public DbSet<MaterialLotProperty> MaterialLotProperties { get; set; }
         public DbSet<MaterialSubLot> MaterialSubLots { get; set; }
         public DbSet<StockLocationHistory> StockLocationHistories { get; set; }
+        public DbSet<LotCounter> LotCounters { get; set; }
 
         // Aggregate Models - Inventory Receipt Aggregate
         public DbSet<InventoryReceipt> InventoryReceipts { get; set; }
@@ -83,6 +84,7 @@
             modelBuilder.ApplyConfiguration(new MaterialLotPropertyEntityTypeConfiguration());
             modelBuilder.ApplyConfiguration(new MaterialSubLotEntityTypeConfiguration());
             modelBuilder.ApplyConfiguration(new StockLocationHistoryEntityTypeConfiguration());
+            modelBuilder.ApplyConfiguration(new LotCounterEntityTypeConfiguration());
 
             // Apply EF Configurations for Inventory Receipt Aggregate
             modelBuilder.ApplyConfiguration(new InventoryReceiptEntityTypeConfiguration());

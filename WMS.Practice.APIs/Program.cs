@@ -109,6 +109,7 @@ namespace WMS.Practice.APIs
             builder.Services.AddScoped<IMaterialLotPropertyRepository, MaterialLotPropertyRepository>();
             builder.Services.AddScoped<IMaterialSubLotRepository, MaterialSubLotRepository>();
             builder.Services.AddScoped<IStockLocationHistoryRepository, StockLocationHistoryRepository>();
+            builder.Services.AddScoped<ILotCounterRepository, LotCounterRepository>();
 
             builder.Services.AddScoped<IInventoryReceiptRepository, InventoryReceiptRepository>();
             builder.Services.AddScoped<IInventoryReceiptEntryRepository, InventoryReceiptEntryRepository>();
@@ -129,6 +130,7 @@ namespace WMS.Practice.APIs
             builder.Services.AddScoped<IReceiptLoggingService, ReceiptLoggingService>();
             builder.Services.AddScoped<ILocationCapacityService, LocationCapacityService>();
             builder.Services.AddScoped<IOverviewService, OverviewService>();
+            builder.Services.AddScoped<ILotNumberGenerator, LotNumberGenerator>();
 
             builder.Services.AddSignalR(options =>
             {
