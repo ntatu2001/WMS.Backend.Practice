@@ -1,2 +1,81 @@
 # WMS.Backend.Practice
-The practice of ASP.NET to implement on Backend API for Warehouse Management System 
+
+Backend Web API for a Warehouse Management System (WMS), built with ASP.NET Core 8 as a practice project.
+
+## Features
+
+- **Master data:** warehouses, locations, material classes, materials, employees, customers, suppliers
+- **Stock:** material lots and sub-lots, moves between locations, server-generated lot numbers
+- **Operations:** inventory receipts, inventory issues, stock takes
+- **Tracking:** inventory logs and stock location history
+- **Dashboard:** overview statistics with realtime updates over SignalR
+- **Security:** JWT access and refresh tokens, with the roles `Admin`, `Manager` and `Staff`
+
+## Tech stack
+
+ASP.NET Core 8, Entity Framework Core 8, SQL Server, MediatR (CQRS), AutoMapper, ASP.NET Core Identity, SignalR, Swagger.
+
+## Project structure
+
+| Project | Responsibility |
+|---|---|
+| `WMS.Practice.APIs` | Controllers, startup and DI, SignalR, EF migrations |
+| `WMS.Practice.Application` | Commands, queries, DTOs, application services |
+| `WMS.Practice.Infrastructure` | `DbContext`, EF configurations, repositories, Identity |
+| `WMS.Practice.Domain` | Aggregates, domain events, repository interfaces |
+
+## Getting started
+
+### Prerequisites
+
+- .NET 8 SDK
+- SQL Server (the default configuration uses a local `SQLEXPRESS` instance)
+- EF Core CLI: `dotnet tool install --global dotnet-ef`
+
+### Setup
+
+1. Clone the repository.
+
+   ```bash
+   git clone https://github.com/ntatu2001/WMS.Backend.Practice.git
+   cd WMS.Backend.Practice
+   ```
+
+2. Check `ConnectionStrings:DefaultConnection` and the `Jwt` section in `WMS.Practice.APIs/appsettings.json`. Use your own signing key outside local development.
+
+3. Create the database.
+
+   ```bash
+   dotnet ef database update --project WMS.Practice.APIs --startup-project WMS.Practice.APIs
+   ```
+
+4. Run the API.
+
+   ```bash
+   dotnet run --project WMS.Practice.APIs --launch-profile http
+   ```
+
+The API listens on `http://localhost:5037`. Swagger UI is at `/swagger` in Development.
+
+### Accounts
+
+All endpoints require a signed-in user, except `Login`, `Refresh` and `Logout` under `WarehouseAPI/Auth`.
+
+The application creates the three roles on startup but **no user accounts**. New users are created through `POST WarehouseAPI/Auth/CreateUser`, which requires an `Admin` token and an existing employee. On a new database, the first `Admin` therefore has to be set up manually.
+
+## Documentation
+
+- [API guide for frontend](UserGuide/API_Guide_For_Frontend.md)
+- [Authentication and authorization](UserGuide/Authentication_Authorization_Guide.md)
+- [Role requirements](UserGuide/Role_Authorization_Requirements.md)
+- [Pagination of entries](UserGuide/Entries_Pagination_API.md)
+- [Moving material sub-lots](UserGuide/MoveMaterialSubLot_API.md)
+- [Realtime overview with SignalR](UserGuide/Realtime_Overview_SignalR_Guide.md)
+
+Some documents and code comments are written in Vietnamese.
+
+## Development notes
+
+The repository has no automated tests yet. Verify changes with `dotnet build WMS.Practice.sln` and by calling the affected endpoints.
+
+Some migrations rewrite existing data and cannot be reverted. Back up the database before applying them.
