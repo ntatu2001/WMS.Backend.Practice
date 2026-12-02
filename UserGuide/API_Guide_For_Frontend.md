@@ -369,7 +369,7 @@ MaterialByWarehouseIdDTO { materialId: string, materialName: string }
 
 ```ts
 CreateMaterialLotCommand {
-  lotNumber: string, lotStatus: LotStatus, materialId: string
+  warehouseId: string, lotStatus: LotStatus, materialId: string   // lotNumber is now server-generated, not client-supplied
   exisitingQuantity: number     // ⚠️ lỗi chính tả "Exisiting" — field thật
   properties: CreateMaterialLotPropertyCommand[]
   subLots: CreateMaterialSubLotCommand[]
