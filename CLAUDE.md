@@ -17,6 +17,10 @@ dotnet ef migrations add <Name> --project WMS.Practice.APIs --startup-project WM
 dotnet ef database update --project WMS.Practice.APIs --startup-project WMS.Practice.APIs
 ```
 
+There is no test project and no lint/format config, so `dotnet build` is the only automated check. Role seeding runs before the host starts, so `dotnet run` needs a reachable, migrated database.
+
+`backfill_stock_location_history.sql` at the repo root is a manual, idempotent T-SQL script. It is not part of the EF migrations.
+
 Some migrations change or backfill existing data, for example `BackfillLotNumbersToNewFormat`. Before applying one of these, the developer takes a `.bak` backup into `DB_Backups/`.
 
 ## Architecture
@@ -26,7 +30,7 @@ There are four projects. References run APIs → Application → Infrastructure 
 - **Domain** (`WMS.Practice.Domain`): aggregates under `AggregateModels/<X>Aggregate/` (Storage, Person, Material, InventoryReceipt, InventoryIssue, StockTake, InventoryLog), repository interfaces under `InterfaceRepositories/`, enums, and domain events. Entities derive from `SeedWork/Entity` (int `Id` plus a domain-event list) and implement `IAggregateModel`. Most entities also have a string business key, such as `LotNumber`, `MaterialSubLotId`, or `WarehouseId`, and that key is what the API uses. State changes go through constructors and methods (for example `MaterialLot.AddSubLot`), not public setters.
 - **Infrastructure** (`WMS.Practice.Infrastructure`): `WMSDbContext` is an `IdentityDbContext<AppUser, AppRole>` and also the `IUnitOfWork`. It has one `IEntityTypeConfiguration` per entity under `EFConfigurations/`, and each configuration is registered manually in `OnModelCreating`. Repositories inherit `BaseRepository`, which exposes `UnitOfWork`. Identity, `RefreshToken`, and `TokenService` live here too.
 - **Application** (`WMS.Practice.Application`): `Commands/<Area>/<Entity>/` and `Queries/<Area>/<Entity>/`, with each request and its handler in separate files (`XCommand.cs` and `XCommandHandler.cs`). DTOs live in `DTOs/`, and a single AutoMapper profile in `Mapping/ModelToViewModelProfile.cs` maps them. Cross-cutting logic lives in `Services/`: inventory logging, location capacity, overview statistics, and the lot-number generator. Custom exceptions live in `Exceptions/`.
-- **APIs** (`WMS.Practice.APIs`): thin controllers under `Controllers/<Area>Controllers/` with routes `WarehouseAPI/[controller]/<ActionName>`. Each action builds a command or query and returns `RequestAsync(...)` from `ApiControllerBase`. That method catches every exception and returns `400` with an `ErrorResponse`, so handlers report errors by throwing (`EntityNotFoundException`, `DuplicateRecordException`, and so on). The APIs project also contains `Program.cs`, which holds all DI registration, plus `Identity/IdentitySeeder.cs`, which seeds roles and users on startup, the `Realtime/` SignalR code, and the EF `Migrations/`.
+- **APIs** (`WMS.Practice.APIs`): thin controllers under `Controllers/<Area>Controllers/` with routes `WarehouseAPI/[controller]/<ActionName>`. Each action builds a command or query and returns `RequestAsync(...)` from `ApiControllerBase`. That method catches every exception and returns `400` with an `ErrorResponse`, so handlers report errors by throwing (`EntityNotFoundException`, `DuplicateRecordException`, and so on). The APIs project also contains `Program.cs`, which holds all DI registration, plus `Identity/IdentitySeeder.cs`, which seeds only the roles (Admin, Manager, Staff), not users, on startup, the `Realtime/` SignalR code, and the EF `Migrations/`.
 
 ### Key flows and conventions
 
@@ -38,6 +42,7 @@ There are four projects. References run APIs → Application → Infrastructure 
 - **Global usings:** each project has a `GlobalUsings.cs`, and source files mostly have no `using` lines. When you add a namespace, add a `global using` to the right project's `GlobalUsings.cs`.
 - **Auth:** `FallbackPolicy` requires an authenticated user on every endpoint. Endpoints that need a role use `[Authorize(Roles = "Manager,Admin")]` and similar attributes. See `UserGuide/Role_Authorization_Requirements.md`.
 - **Lot numbers** are generated on the server by `LotNumberGenerator` in the format `{WarehouseMaterialClassPrefix}{yyMMdd}-{seq:D2}`. The sequence comes from a `LotCounter` row per prefix and date, so clients do not send a lot number when creating a lot.
+- **SQL Server specifics:** the code is tied to SQL Server through `LotCounterRepository` (raw `MERGE ... WITH (HOLDLOCK)`) and the T-SQL in the `BackfillLotNumbersToNewFormat` migration.
 
 ### Realtime (SignalR)
 
