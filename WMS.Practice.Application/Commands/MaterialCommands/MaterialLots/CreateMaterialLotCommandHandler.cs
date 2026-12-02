@@ -5,21 +5,25 @@
         private readonly IMaterialLotRepository _materialLotRepository;
         private readonly IMaterialSubLotRepository _subLotRepository;
         private readonly IStockLocationHistoryRepository _stockLocationHistoryRepository;
-        public CreateMaterialLotCommandHandler(IMaterialLotRepository materialLotRepository, IMaterialSubLotRepository subLotRepository, IStockLocationHistoryRepository stockLocationHistoryRepository)
+        private readonly ILotNumberGenerator _lotNumberGenerator;
+        public CreateMaterialLotCommandHandler(IMaterialLotRepository materialLotRepository, IMaterialSubLotRepository subLotRepository, IStockLocationHistoryRepository stockLocationHistoryRepository, ILotNumberGenerator lotNumberGenerator)
         {
             _materialLotRepository = materialLotRepository;
             _subLotRepository = subLotRepository;
             _stockLocationHistoryRepository = stockLocationHistoryRepository;
+            _lotNumberGenerator = lotNumberGenerator;
         }
 
         public async Task<bool> Handle(CreateMaterialLotCommand request, CancellationToken cancellationToken)
         {
-            if (await _materialLotRepository.ExistAsync(request.LotNumber) is true)
+            var lotNumber = await _lotNumberGenerator.GenerateAsync(request.WarehouseId, cancellationToken);
+
+            if (await _materialLotRepository.ExistAsync(lotNumber) is true)
             {
-                throw new DuplicateRecordException("Material Lot is duplicated", nameof(request.LotNumber));
+                throw new DuplicateRecordException("Material Lot is duplicated", nameof(lotNumber));
             }
 
-            var newMaterialLot = new MaterialLot(lotNumber: request.LotNumber,
+            var newMaterialLot = new MaterialLot(lotNumber: lotNumber,
                                                  lotStatus: request.LotStatus.ParseEnum<LotStatus>(),
                                                  existingQuantity: request.ExisitingQuantity,
                                                  materialId: request.MaterialId);
@@ -35,7 +39,7 @@
                                                    subLotStatus: subLot.SubLotStatus.ParseEnum<LotStatus>(),
                                                    existingQuantity: subLot.ExistingQuantity,
                                                    locationId: subLot.LocationId,
-                                                   lotNumber: request.LotNumber,
+                                                   lotNumber: lotNumber,
                                                    unitOfMeasure: subLot.UnitOfMeasure.ParseEnum<UnitOfMeasure>());
                 newMaterialLot.AddSubLot(newSubLot);
 
