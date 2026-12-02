@@ -476,6 +476,33 @@ namespace WMS.Practice.APIs.Migrations
                     b.ToTable("ReceiptSubLots", (string)null);
                 });
 
+            modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.MaterialAggregate.LotCounter", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CounterDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("LastSequence")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Prefix")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Prefix", "CounterDate")
+                        .IsUnique();
+
+                    b.ToTable("LotCounters", (string)null);
+                });
+
             modelBuilder.Entity("WMS.Practice.Domain.AggregateModels.MaterialAggregate.Material", b =>
                 {
                     b.Property<string>("MaterialId")
