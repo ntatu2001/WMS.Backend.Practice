@@ -17,7 +17,7 @@ namespace WMS.Practice.Application.Queries.PersonQueries.Employees
 
             if (!string.IsNullOrWhiteSpace(request.EmployeeId))
             {
-                employeesQuery = employeesQuery.Where(e => e.EmployeeId.Contains(request.EmployeeId));
+                employeesQuery = employeesQuery.Where(e => EF.Functions.ILike(e.EmployeeId, LikePattern.Contains(request.EmployeeId), LikePattern.Escape));
             }
 
             if (!string.IsNullOrWhiteSpace(request.EmployeeClassId))
