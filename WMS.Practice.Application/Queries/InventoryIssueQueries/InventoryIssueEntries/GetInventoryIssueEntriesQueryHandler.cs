@@ -38,12 +38,12 @@ namespace WMS.Practice.Application.Queries.InventoryIssueQueries.InventoryIssueE
 
             if (!string.IsNullOrWhiteSpace(request.LotNumber))
             {
-                entriesQuery = entriesQuery.Where(e => e.IssueLot.MaterialLotId.Contains(request.LotNumber));
+                entriesQuery = entriesQuery.Where(e => EF.Functions.ILike(e.IssueLot.MaterialLotId, LikePattern.Contains(request.LotNumber), LikePattern.Escape));
             }
 
             if (!string.IsNullOrWhiteSpace(request.MaterialName))
             {
-                entriesQuery = entriesQuery.Where(e => e.MaterialName.Contains(request.MaterialName));
+                entriesQuery = entriesQuery.Where(e => EF.Functions.ILike(e.MaterialName, LikePattern.Contains(request.MaterialName), LikePattern.Escape));
             }
 
             // Exclude lots that are still Pending (chưa xử lý)
