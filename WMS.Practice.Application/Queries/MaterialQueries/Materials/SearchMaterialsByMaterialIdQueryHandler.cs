@@ -17,7 +17,7 @@ namespace WMS.Practice.Application.Queries.MaterialQueries.Materials
 
             if (!string.IsNullOrWhiteSpace(request.MaterialId))
             {
-                materialsQuery = materialsQuery.Where(m => m.MaterialId.Contains(request.MaterialId));
+                materialsQuery = materialsQuery.Where(m => EF.Functions.ILike(m.MaterialId, LikePattern.Contains(request.MaterialId), LikePattern.Escape));
             }
 
             if (!string.IsNullOrWhiteSpace(request.MaterialClassId))

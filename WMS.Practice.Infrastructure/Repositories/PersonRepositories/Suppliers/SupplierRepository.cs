@@ -38,7 +38,7 @@
         public async Task<List<string>> GetSupplierIdsByNameAsync(string supplierName)
         {
             return await _context.Suppliers
-                                 .Where(s => s.SupplierName.Contains(supplierName))
+                                 .Where(s => EF.Functions.ILike(s.SupplierName, LikePattern.Contains(supplierName), LikePattern.Escape))
                                  .Select(s => s.SupplierId)
                                  .ToListAsync();
         }

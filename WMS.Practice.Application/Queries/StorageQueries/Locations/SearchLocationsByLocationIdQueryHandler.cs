@@ -19,7 +19,7 @@ namespace WMS.Practice.Application.Queries.StorageQueries.Locations
 
             if (!string.IsNullOrWhiteSpace(request.LocationId))
             {
-                locationsQuery = locationsQuery.Where(l => l.LocationId.Contains(request.LocationId));
+                locationsQuery = locationsQuery.Where(l => EF.Functions.ILike(l.LocationId, LikePattern.Contains(request.LocationId), LikePattern.Escape));
             }
 
             if (!string.IsNullOrWhiteSpace(request.WarehouseId))

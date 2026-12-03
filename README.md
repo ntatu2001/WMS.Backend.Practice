@@ -13,7 +13,7 @@ Backend Web API for a Warehouse Management System (WMS), built with ASP.NET Core
 
 ## Tech stack
 
-ASP.NET Core 8, Entity Framework Core 8, SQL Server, MediatR (CQRS), AutoMapper, ASP.NET Core Identity, SignalR, Swagger.
+ASP.NET Core 8, Entity Framework Core 8, PostgreSQL (Npgsql), MediatR (CQRS), AutoMapper, ASP.NET Core Identity, SignalR, Swagger.
 
 ## Project structure
 
@@ -29,7 +29,7 @@ ASP.NET Core 8, Entity Framework Core 8, SQL Server, MediatR (CQRS), AutoMapper,
 ### Prerequisites
 
 - .NET 8 SDK
-- SQL Server (the default configuration uses a local `SQLEXPRESS` instance)
+- PostgreSQL 16, with the password stored in `%APPDATA%\postgresql\pgpass.conf` (Windows) or `~/.pgpass` as `localhost:5432:WarehouseDatabase:postgres:<password>`
 - EF Core CLI: `dotnet tool install --global dotnet-ef`
 
 ### Setup

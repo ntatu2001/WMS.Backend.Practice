@@ -38,7 +38,7 @@
         public async Task<List<string>> GetCustomerIdsByNameAsync(string customerName)
         {
             return await _context.Customers
-                                 .Where(c => c.CustomerName.Contains(customerName))
+                                 .Where(c => EF.Functions.ILike(c.CustomerName, LikePattern.Contains(customerName), LikePattern.Escape))
                                  .Select(c => c.CustomerId)
                                  .ToListAsync();
         }
