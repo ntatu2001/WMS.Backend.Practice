@@ -4,6 +4,10 @@ namespace WMS.Practice.APIs
     {
         public static async Task Main(string[] args)
         {
+            // Map DateTime to "timestamp without time zone" and store values as they are, as SQL Server did.
+            // The data mixes UTC and Vietnam time; remove this once it has been normalised to UTC.
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Retrieve the connection string from the configuration
@@ -16,7 +20,7 @@ namespace WMS.Practice.APIs
             // The (sp, options) overload receives the application root provider, so the
             // interceptor and everything it depends on must be singletons.
             builder.Services.AddDbContext<WMSDbContext>((sp, options) =>
-                options.UseSqlServer(connectionString, b => b.MigrationsAssembly("WMS.Practice.APIs"))
+                options.UseNpgsql(connectionString, b => b.MigrationsAssembly("WMS.Practice.APIs"))
                        .AddInterceptors(sp.GetRequiredService<OverviewChangeInterceptor>()));
 
             // Add JWT settings and ASP.NET Core Identity backed by WMSDbContext
