@@ -187,8 +187,8 @@ namespace WMS.Practice.APIs
                 {
                     policy.WithOrigins(
                               "http://localhost:5173",   // Vite dev
-                              "http://localhost:4173"    // Vite preview
-                              // + production origin(s) on deploy
+                              "http://localhost:4173",   // Vite preview
+                              "https://wms-web-app-sandy.vercel.app"  // Production web app (Vercel)
                           )
                           .AllowAnyHeader()
                           .AllowAnyMethod()
