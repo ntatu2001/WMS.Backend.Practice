@@ -63,6 +63,22 @@ All endpoints require a signed-in user, except `Login`, `Refresh` and `Logout` u
 
 The application creates the three roles on startup but **no user accounts**. New users are created through `POST WarehouseAPI/Auth/CreateUser`, which requires an `Admin` token and an existing employee. On a new database, the first `Admin` therefore has to be set up manually.
 
+## Deploying to Render
+
+The `Dockerfile` at the repository root builds the API. Create a PostgreSQL database and a Web Service with the **Docker** runtime in the same region, then set these environment variables on the service:
+
+| Variable | Value |
+|---|---|
+| `ConnectionStrings__DefaultConnection` | `Host=<host>;Port=5432;Database=<database>;Username=<user>;Password=<password>`, using the values of the database. Npgsql does not accept the `postgresql://` URL form. |
+| `Jwt__SigningKey` | A new random secret of at least 32 characters. Do not reuse the key in `appsettings.json`. |
+
+The database must have its tables **before** the service starts, because the application creates the roles on startup. Either restore a dump of an existing database with `pg_restore`, or run `dotnet ef database update` with `ConnectionStrings__DefaultConnection` set to the external address of the database.
+
+Notes:
+
+- Swagger is only available in the Development environment.
+- The SignalR hub only accepts the origins listed in the `WmsCors` policy in `Program.cs`: the local frontend and `https://wms-web-app-sandy.vercel.app`. Add any other frontend domain there.
+
 ## Documentation
 
 - [API guide for frontend](UserGuide/API_Guide_For_Frontend.md)
