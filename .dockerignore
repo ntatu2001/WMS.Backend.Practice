@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+.git
+.claude
+graphify-out/
+
+# Local files, database dumps and secrets must not reach the image
+CLAUDE.md
+DB_Backups/
+**/*.sql
+**/pgpass.conf
+**/.env
+**/appsettings.Development.json
