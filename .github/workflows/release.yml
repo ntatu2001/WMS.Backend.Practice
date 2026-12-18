@@ -1,0 +1,61 @@
+name: Release
+
+# Every change reaches main through a pull request (see the Main_Protection_Rules ruleset),
+# so each new commit on main means one pull request was merged and one release is due.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+env:
+  # Releases are tagged v<MAJOR>.<MINOR>.<pull request number>.
+  VERSION_PREFIX: v1.1
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Create the tag and the release for the merged pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          # Find the merged pull request that produced this commit (works for merge, squash and rebase).
+          PR=$(gh api "repos/$REPO/commits/$SHA/pulls" \
+            --jq '[.[] | select(.merged_at != null and .base.ref == "main")] | first | .number // empty')
+          if [ -z "$PR" ]; then
+            echo "No merged pull request found for $SHA; no release created."
+            exit 0
+          fi
+
+          TAG="$VERSION_PREFIX.$PR"
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; nothing to do."
+            exit 0
+          fi
+
+          # Title and body are user text: read them from the API, never paste them into the script.
+          TITLE=$(gh api "repos/$REPO/pulls/$PR" --jq .title)
+          gh api "repos/$REPO/pulls/$PR" --jq '.body // ""' > body.md
+
+          {
+            if [ -s body.md ]; then
+              cat body.md
+              printf '\n\n'
+            fi
+            echo "---"
+            echo "Pull request: #$PR"
+          } > notes.md
+
+          gh release create "$TAG" \
+            --repo "$REPO" \
+            --target "$SHA" \
+            --title "$TAG: $TITLE" \
+            --notes-file notes.md \
+            --latest
