@@ -55,3 +55,7 @@ global using WMS.Practice.Domain.InterfaceRepositories.IStorage;
 
 
 
+
+global using WMS.Practice.Application.DTOs.InventoryReportDTOs;
+global using WMS.Practice.Application.Services.InventoryReports;
+global using WMS.Practice.Application.Queries.InventoryReportQueries;

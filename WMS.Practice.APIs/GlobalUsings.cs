@@ -81,4 +81,5 @@ global using WMS.Practice.Application.Services.Locations;
 global using WMS.Practice.Application.Services.MaterialLots;
 global using Microsoft.AspNetCore.SignalR;
 global using Microsoft.EntityFrameworkCore.Diagnostics;
-global using WMS.Practice.APIs.Realtime;
+global using WMS.Practice.APIs.Realtime;global using WMS.Practice.Application.Queries.InventoryReportQueries;
+global using WMS.Practice.Application.Services.InventoryReports;
