@@ -136,6 +136,11 @@ namespace WMS.Practice.APIs
             builder.Services.AddScoped<IOverviewService, OverviewService>();
             builder.Services.AddScoped<ILotNumberGenerator, LotNumberGenerator>();
 
+            // Read-only aggregation reports (InventoryReportController)
+            builder.Services.AddScoped<IReportDb, ReportDb>();
+            builder.Services.AddScoped<IInventoryReportService, InventoryReportService>();
+            builder.Services.AddSingleton<IWarehouseAccessPolicy, AllWarehousesAccessPolicy>();
+
             builder.Services.AddSignalR(options =>
             {
                 options.EnableDetailedErrors = builder.Environment.IsDevelopment();
