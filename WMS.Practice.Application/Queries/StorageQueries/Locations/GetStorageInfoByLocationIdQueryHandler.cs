@@ -75,6 +75,6 @@
 
         private double CalculateLocationStorageRate(double usedVolume, double maxVolume) => maxVolume > 0 ? (usedVolume / maxVolume) * 100 : 0.0;
 
-        private string GetLocationStorageStatus(double storageRate) => storageRate >= 95.0 ? "Đã đầy" : "Đang chứa hàng";
+        private string GetLocationStorageStatus(double storageRate) => storageRate >= LocationFillThresholds.FullPercent ? "Đã đầy" : "Đang chứa hàng";
     }
 }

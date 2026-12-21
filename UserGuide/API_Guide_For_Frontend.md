@@ -659,6 +659,24 @@ StockTakeLotDTO {
 
 ---
 
+### 6.20. InventoryReportController — base: `/WarehouseAPI/InventoryReport`
+
+Báo cáo tổng hợp chỉ-đọc, dành cho Manager/Admin (Staff nhận 403). Tất cả là `GET`; tham số camelCase; ngày dạng `YYYY-MM-DD` (`to` bao gồm cả ngày). Chi tiết quy tắc, công thức và các trường trả về: xem `Backend_Aggregation_Endpoints.md`.
+
+| Endpoint | Mục đích | Tham số chính |
+|---|---|---|
+| `SearchOrders` | Danh sách phiếu nhập/xuất | `kind` (receipt\|issue, bắt buộc), `orderId`, `purchaseOrder`, `lotNumber`, `partner`, `material`, `warehouse`, `status` (lặp lại được), `from`, `to`, `limit` (mặc định 20, tối đa 50) |
+| `OrderStatistics` | Tổng hợp phiếu theo một chiều | các bộ lọc của `SearchOrders` (trừ `limit`) + `groupBy` (material\|partner\|warehouse\|month\|status, bắt buộc) |
+| `WarehouseSummary` | Mức lấp đầy theo kho | `warehouseId` |
+| `SearchLocations` | Vị trí kèm tỷ lệ lấp đầy | `warehouseId`, `locationPrefix`, `status` (empty\|occupied\|full), `minRate`, `maxRate`, `minLots`, `problem` (missing_dimensions\|over_capacity), `limit` |
+| `StockSummary` | Tồn kho theo vật tư/kho/vị trí/lô | `groupBy` (material\|warehouse\|location\|lot), `warehouseId`, `materialId`, `materialClass`, `locationPrefix`, `stockLevel` (out_of_stock\|below_minimum, chỉ với `groupBy=material`) |
+| `FindLots` | Tìm lô theo trạng thái, tuổi, tồn | `materialId`, `warehouseId`, `status` (lặp lại được), `maxQuantity`, `receivedBefore`, `neverIssued`, `sort`, `limit` |
+| `MovementReport` | Đầu kỳ / nhập / xuất / điều chỉnh / cuối kỳ, đối chiếu tồn hiện tại | `from`, `to` (bắt buộc), `warehouseId`, `materialId`, `groupBy` (material\|warehouse\|lot) |
+| `SearchStockTakes` | Phiếu kiểm kê kèm tổng | `warehouseId`, `lotNumber`, `status`, `type`, `reason`, `from`, `to`, `limit` |
+| `LocationHistory` | Lịch sử một vị trí kèm tổng | `locationId` (bắt buộc), `from`, `to`, `limit` |
+
+Quy ước chung: danh sách trả `{ "totalMatched", "truncated", "rows" }`; id không tồn tại → `404` (`Warehouse X not found`); tham số sai → `400` (thông báo nêu tên tham số); truy vấn quá 5 giây → `408`. Số lượng của các vật tư khác đơn vị không bao giờ bị cộng chung: mỗi dòng có `materialId`, `materialName`, `unit`.
+
 ## 7. Checklist cho Frontend Developer khi migrate
 
 - [ ] Đổi base URL API sang `http://localhost:5037` hoặc `https://localhost:7066` (hoặc URL môi trường thật tương ứng)
