@@ -203,6 +203,15 @@ namespace WMS.Practice.APIs
 
             var app = builder.Build();
 
+            // The signing key is a secret and is not in appsettings.json: refuse to start without a usable one.
+            // Checked after Build() so that the EF Core tools, which stop there, do not need the key.
+            if (Encoding.UTF8.GetByteCount(jwtSettings.SigningKey) < 32)
+            {
+                throw new InvalidOperationException(
+                    "Jwt:SigningKey is missing or shorter than 32 bytes. Set the Jwt__SigningKey environment variable, " +
+                    "or for local development run: dotnet user-secrets set \"Jwt:SigningKey\" <secret> --project WMS.Practice.APIs");
+            }
+
             using (var scope = app.Services.CreateScope())
             {
                 await IdentitySeeder.SeedAsync(scope.ServiceProvider);

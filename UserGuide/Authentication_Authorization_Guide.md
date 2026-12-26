@@ -420,7 +420,7 @@ Không. Backend đã bật policy `AllowAll` (mọi origin/header/method) — kh
 Không có form tự đăng ký. Phải đăng nhập bằng tài khoản `Admin`, gọi `POST /WarehouseAPI/Auth/CreateUser` (mục 3.4).
 
 **Vì sao đôi lúc tất cả token cũ đột nhiên không dùng được nữa dù chưa hết 30 phút?**
-Nếu BE đổi `Jwt:SigningKey` trong `appsettings.json` (hoặc restart với key khác), toàn bộ access token đã phát hành trước đó sẽ mất hiệu lực ngay vì chữ ký không còn khớp — FE cần bắt `401` và điều hướng về trang đăng nhập.
+Nếu BE đổi `Jwt:SigningKey` (biến môi trường `Jwt__SigningKey`, hoặc user secrets trên máy dev) rồi restart, toàn bộ access token đã phát hành trước đó sẽ mất hiệu lực ngay vì chữ ký không còn khớp — FE cần bắt `401` và điều hướng về trang đăng nhập.
 
 ---
 
