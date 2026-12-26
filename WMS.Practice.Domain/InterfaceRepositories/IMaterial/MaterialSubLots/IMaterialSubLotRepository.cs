@@ -8,7 +8,7 @@
         Task<List<MaterialSubLot>> GetMaterialSubLotsByLocationIdAsync(string locationId);
         Task<MaterialSubLot?> GetMaterialSubLotByIdAsync(string Id);
         Task<List<MaterialSubLot>> GetMaterialSubLotsByLotNumberAsync(string lotNumber);
-        Task<MaterialSubLot> GetMaterialSubLotByLotNumberAndLocationId(string lotNumber, string locationId);
+        Task<MaterialSubLot?> GetMaterialSubLotByLotNumberAndLocationId(string lotNumber, string locationId);
         Task<List<MaterialSubLot>> GetMaterialSubLotsByStatusAsync(LotStatus status);
         Task<Material?> GetMaterialBySubLotIdAsync(string subLotId);
         void Create(MaterialSubLot materialSubLot);

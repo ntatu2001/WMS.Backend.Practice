@@ -2,9 +2,9 @@
 {
     public class UpdateEmployeeCommand : IRequest<bool>
     {
-        public string EmployeeId { get; set; }
+        public string EmployeeId { get; set; } = null!;
         public string? EmployeeName { get; set; }
-        public List<EmployeePropertyUpdate> Properties { get; set; }
+        public List<EmployeePropertyUpdate> Properties { get; set; } = null!;
 
         public UpdateEmployeeCommand()
         {

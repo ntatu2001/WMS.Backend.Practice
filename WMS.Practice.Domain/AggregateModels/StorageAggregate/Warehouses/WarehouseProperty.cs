@@ -9,7 +9,7 @@
         public string PropertyValue { get; set; }
         public UnitOfMeasure UnitOfMeasure { get; set; }
         public string WarehouseId { get; set; }
-        public Warehouse Warehouse { get; set; }
+        public Warehouse Warehouse { get; set; } = null!;
 
         #endregion
 

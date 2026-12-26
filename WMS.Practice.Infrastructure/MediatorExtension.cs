@@ -11,7 +11,7 @@
 
             // Get all Domain Events from these Entities
             var domainEvents = domainEntities
-                .SelectMany(x => x.Entity.DomainEvents)
+                .SelectMany(x => x.Entity.DomainEvents!)
                 .ToList();
 
             // Clear Domain Events for each Entity

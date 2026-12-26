@@ -15,4 +15,15 @@
     <PackageReference Include="AutoMapper" Version="14.0.0" />
   </ItemGroup>
 
+  <!--
+    AutoMapper 14 has three "uncontrolled recursion" advisories (denial of service when a very deeply nested
+    object graph is mapped). No 14.x release fixes them, and the fixed versions (15.1.4 and later) need a
+    license key. The warnings are suppressed by decision; the risk remains. Remove these lines when upgrading.
+  -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-rvv3-g6hj-g44x" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gpwp-5797-mjff" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-6vhm-j9h7-f9gh" />
+  </ItemGroup>
+
 </Project>

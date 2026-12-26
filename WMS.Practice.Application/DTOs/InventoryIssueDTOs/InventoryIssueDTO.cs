@@ -2,16 +2,16 @@
 {
     public class InventoryIssueDTO
     {
-        public string InventoryIssueId { get; set; }
+        public string InventoryIssueId { get; set; } = null!;
         public DateTime IssueDate { get; set; }
 
 
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public IssueStatus IssueStatus { get; set; }
-        public string CustomerName { get; set; }
-        public string EmployeeName { get; set; }
-        public string WarehouseName { get; set; }
-        public List<InventoryIssueEntryDTO> Entries { get; set; }
+        public string CustomerName { get; set; } = null!;
+        public string EmployeeName { get; set; } = null!;
+        public string WarehouseName { get; set; } = null!;
+        public List<InventoryIssueEntryDTO> Entries { get; set; } = null!;
 
         public InventoryIssueDTO()
         {

@@ -56,7 +56,7 @@
             return await _context.StockTakes.AnyAsync(x => x.LotNumber == lotNumber && x.Status == AdjustmentStatus.Pending);
         }
 
-        public IQueryable<StockTake?> QueryAllStockTakes()
+        public IQueryable<StockTake> QueryAllStockTakes()
         {
             return _context.StockTakes
                            .Include(x => x.SubLots)

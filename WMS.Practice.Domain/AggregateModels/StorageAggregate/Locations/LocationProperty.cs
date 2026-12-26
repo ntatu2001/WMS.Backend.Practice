@@ -8,7 +8,7 @@
         public string PropertyValue { get; set; }
         public UnitOfMeasure UnitOfMeasure { get; set; }
         public string LocationId { get; set; }
-        public Location Location { get; set; }
+        public Location Location { get; set; } = null!;
 
         #endregion
 

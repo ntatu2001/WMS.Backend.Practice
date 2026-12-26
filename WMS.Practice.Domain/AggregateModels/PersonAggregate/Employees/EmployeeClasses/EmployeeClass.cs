@@ -5,7 +5,7 @@
         #region Properties
         public string EmployeeClassId { get; set; }
         public string EmployeeClassName { get; set; }
-        public List<Employee> Employees { get; set; }
+        public List<Employee> Employees { get; set; } = null!;
         public List<EmployeeClassProperty> Properties { get; set; }
 
         #endregion

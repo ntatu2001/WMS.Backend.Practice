@@ -2,15 +2,15 @@
 {
     public class InventoryReceiptDTO
     {
-        public string InventoryReceiptId { get; set; }
+        public string InventoryReceiptId { get; set; } = null!;
         public DateTime ReceiptDate { get; set; }
 
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public ReceiptStatus ReceiptStatus { get; set; }
-        public string SupplierName { get; set; }
-        public string PersonName { get; set; }
-        public string WarehouseName { get; set; }
-        public List<InventoryReceiptEntryDTO> Entries { get; set; }
+        public string SupplierName { get; set; } = null!;
+        public string PersonName { get; set; } = null!;
+        public string WarehouseName { get; set; } = null!;
+        public List<InventoryReceiptEntryDTO> Entries { get; set; } = null!;
 
         public InventoryReceiptDTO()
         {

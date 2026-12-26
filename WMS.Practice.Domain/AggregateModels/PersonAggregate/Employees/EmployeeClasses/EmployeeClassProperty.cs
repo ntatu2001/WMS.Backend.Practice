@@ -8,7 +8,7 @@
         public string PropertyValue { get; set; }
         public UnitOfMeasure UnitOfMeasure { get; set; }
         public string EmployeeClassId { get; set; }
-        public EmployeeClass EmployeeClass { get; set; }
+        public EmployeeClass EmployeeClass { get; set; } = null!;
 
         #endregion
 

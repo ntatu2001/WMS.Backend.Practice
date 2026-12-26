@@ -6,7 +6,7 @@ namespace WMS.Practice.Domain.AggregateModels.MaterialAggregate
         public string MaterialSubLotId { get; private set; }
         public string LotNumber { get; private set; }
         public string LocationId { get; private set; }
-        public Location Location { get; private set; }
+        public Location Location { get; private set; } = null!;
         public double Quantity { get; private set; }
         public StockMovementType MovementType { get; private set; }
         public DateTime EventDate { get; private set; }

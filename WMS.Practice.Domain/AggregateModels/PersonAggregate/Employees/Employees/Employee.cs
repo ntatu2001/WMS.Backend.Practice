@@ -6,11 +6,11 @@
         public string EmployeeId { get; private set; }
         public string EmployeeName { get; private set; }
         public string EmployeeClassId { get; private set; }
-        public EmployeeClass EmployeeClass { get; private set; }
+        public EmployeeClass EmployeeClass { get; private set; } = null!;
         public List<EmployeeProperty> Properties { get; private set; }
-        public List<InventoryReceipt> InventoryReceipts { get; private set; }
-        public List<InventoryIssue> InventoryIssues { get; private set; }
-        public List<StockTake> StockTakes { get; private set; }
+        public List<InventoryReceipt> InventoryReceipts { get; private set; } = null!;
+        public List<InventoryIssue> InventoryIssues { get; private set; } = null!;
+        public List<StockTake> StockTakes { get; private set; } = null!;
 
         #endregion
 

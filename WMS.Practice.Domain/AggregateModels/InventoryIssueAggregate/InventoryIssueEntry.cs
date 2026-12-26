@@ -9,9 +9,9 @@
         public string MaterialId { get; private set; }
         public string MaterialName { get; private set; }
         public string IssueLotId { get; private set; }
-        public IssueLot IssueLot { get; private set; }
+        public IssueLot IssueLot { get; private set; } = null!;
         public string InventoryIssueId { get; private set; }
-        public InventoryIssue InventoryIssue { get; private set; }
+        public InventoryIssue InventoryIssue { get; private set; } = null!;
 
         public InventoryIssueEntry(string inventoryIssueEntryId, string purchaseOrderNumber, double requestedQuantity, string note, string materialId, string materialName, string issueLotId, string inventoryIssueId)
         {

@@ -6,12 +6,12 @@
         public LotStatus LotStatus { get; private set; }
         public double ExistingQuantity { get; private set; }
         public string MaterialId { get; private set; }
-        public Material Material { get; private set; }
+        public Material Material { get; private set; } = null!;
         public List<MaterialLotProperty> Properties { get; private set; }
         public List<MaterialSubLot> SubLots { get; private set; }
-        public List<IssueLot> IssueLots { get; private set; }
-        public List<StockTake> StockTakes { get; private set; }
-        public List<InventoryLog> InventoryLogs { get; private set; }
+        public List<IssueLot> IssueLots { get; private set; } = null!;
+        public List<StockTake> StockTakes { get; private set; } = null!;
+        public List<InventoryLog> InventoryLogs { get; private set; } = null!;
 
         public MaterialLot(string lotNumber, LotStatus lotStatus, double existingQuantity, string materialId)
         {

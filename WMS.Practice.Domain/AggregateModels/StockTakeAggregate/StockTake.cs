@@ -13,13 +13,13 @@
 
 
         public string LotNumber { get; private set; }
-        public MaterialLot MaterialLot { get; private set; }
+        public MaterialLot MaterialLot { get; private set; } = null!;
 
         public string EmployeeId { get; private set; }
-        public Employee Employee { get; private set; }
+        public Employee Employee { get; private set; } = null!;
 
         public string WarehouseId { get; private set; }
-        public Warehouse Warehouse { get; private set; }
+        public Warehouse Warehouse { get; private set; } = null!;
 
         public List<StockTakeSubLot> SubLots { get; set; }
 

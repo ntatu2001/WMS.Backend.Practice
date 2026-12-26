@@ -11,7 +11,7 @@ namespace WMS.Practice.Domain.AggregateModels.PersonAggregate
         public string PropertyValue { get; set; }
         public UnitOfMeasure UnitOfMeasure { get; set; }
         public string EmployeeId { get; set; }
-        public Employee Employee{ get; set; }
+        public Employee Employee{ get; set; } = null!;
 
         #endregion
 

@@ -7,12 +7,12 @@ namespace WMS.Practice.Domain.AggregateModels.StorageAggregate
         #region Properties
         public string WarehouseId { get; set; }
         public string WarehouseName { get; set; }
-        public List<Location> Locations { get; set; }
+        public List<Location> Locations { get; set; } = null!;
         public List<WarehouseProperty> Properties { get; set; }
-        public List<InventoryReceipt> InventoryReceipts { get; set; }
-        public List<InventoryIssue> InventoryIssues { get; set; }
-        public List<StockTake> StockTakes { get; set; }
-        public List<InventoryLog> InventoryLogs { get; set; }
+        public List<InventoryReceipt> InventoryReceipts { get; set; } = null!;
+        public List<InventoryIssue> InventoryIssues { get; set; } = null!;
+        public List<StockTake> StockTakes { get; set; } = null!;
+        public List<InventoryLog> InventoryLogs { get; set; } = null!;
 
         #endregion
 
