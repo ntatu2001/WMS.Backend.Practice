@@ -9,6 +9,15 @@ public class AuthorizationTests
     private readonly ApiFixture _api;
     public AuthorizationTests(ApiFixture api) => _api = api;
 
+    [PostgresFact]
+    public async Task Health_check_is_open_to_anonymous_callers()
+    {
+        var response = await _api.GetAsync("/health", role: null);
+
+        Assert.Equal(HttpStatusCode.OK, response.Status);
+        Assert.Equal("Healthy", response.Body);
+    }
+
     public static IEnumerable<object[]> Urls() => new[]
     {
         "SearchOrders?kind=receipt",
