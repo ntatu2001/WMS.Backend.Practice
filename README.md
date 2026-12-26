@@ -98,6 +98,8 @@ Some documents and code comments are written in Vietnamese.
 
 ## Development notes
 
-The repository has no automated tests yet. Verify changes with `dotnet build WMS.Practice.sln` and by calling the affected endpoints.
+Run the integration tests with `dotnet test WMS.Practice.Tests`. They need a local PostgreSQL server, use a separate `WarehouseDatabase_Test` database, and are skipped when no server is reachable.
+
+CI runs the build, the tests, a check for model changes without a migration, and a Docker image build on every pull request to `main`.
 
 Some migrations rewrite existing data and cannot be reverted. Back up the database before applying them.

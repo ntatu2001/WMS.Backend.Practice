@@ -10,9 +10,23 @@ permissions:
   contents: read
 
 jobs:
+  # The ruleset on main requires a check named "build": keep the job name.
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          # Only for this throw-away container, which exists for the duration of the job.
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
 
@@ -21,3 +35,16 @@ jobs:
           dotnet-version: 8.0.x
 
       - run: dotnet build WMS.Practice.sln --configuration Release
+
+      - name: Run the integration tests
+        run: dotnet test WMS.Practice.Tests --configuration Release --no-build
+        env:
+          WMS_TEST_CONNECTION: Host=localhost;Port=5432;Database=WarehouseDatabase_Test;Username=postgres;Password=postgres
+
+      - name: Check that the model has no changes without a migration
+        run: |
+          dotnet tool install --global dotnet-ef --version "8.0.*"
+          dotnet ef migrations has-pending-model-changes --project WMS.Practice.APIs --startup-project WMS.Practice.APIs --configuration Release --no-build
+
+      - name: Build the Docker image
+        run: docker build --tag wms-api .
