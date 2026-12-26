@@ -6,12 +6,12 @@
         public DateTime IssueDate { get; set; }
         public IssueStatus IssueStatus { get; set; }
         public string CustomerId { get; set; }
-        public Customer Customer { get; set; }
+        public Customer Customer { get; set; } = null!;
         public string EmployeeId { get; set; }
-        public Employee Employee { get; set; }
+        public Employee Employee { get; set; } = null!;
         public string WarehouseId { get; set; }
-        public Warehouse Warehouse { get; set; }
-        public List<InventoryIssueEntry> Entries { get; set; }
+        public Warehouse Warehouse { get; set; } = null!;
+        public List<InventoryIssueEntry> Entries { get; set; } = null!;
 
         public InventoryIssue(string inventoryIssueId, DateTime issueDate, IssueStatus issueStatus, string customerId, string employeeId, string warehouseId)
         {

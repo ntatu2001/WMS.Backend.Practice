@@ -5,12 +5,12 @@
         public string IssueLotId { get; set; }
         public double RequestedQuantity { get; set; }
         public List<IssueSubLot> IssueSubLots { get; set; } = new List<IssueSubLot>();
-        public Material Material { get; set; }
+        public Material Material { get; set; } = null!;
         public LotStatus LotStatus { get; set; }
         public string MaterialLotId { get; set; }
-        public MaterialLot MaterialLot { get; set; }
+        public MaterialLot MaterialLot { get; set; } = null!;
         public string InventoryIssueEntryId { get; set; }
-        public InventoryIssueEntry InventoryIssueEntry { get; set; }
+        public InventoryIssueEntry InventoryIssueEntry { get; set; } = null!;
         public IssueLot(string issueLotId, double requestedQuantity, LotStatus lotStatus, string materialLotId, string inventoryIssueEntryId)
         {
             if (string.IsNullOrWhiteSpace(issueLotId))

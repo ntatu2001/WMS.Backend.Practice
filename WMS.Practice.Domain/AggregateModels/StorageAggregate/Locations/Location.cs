@@ -15,11 +15,11 @@
         public string LocationId { get; private set; }
         public List<LocationProperty> Properties { get; private set; }
         public string WarehouseId { get; private set; }
-        public Warehouse Warehouse { get; private set; }
-        public List<MaterialSubLot> MaterialSubLots { get; private set; }
-        public List<ReceiptSubLot> ReceiptSubLots { get; private set; }
-        public List<IssueSubLot> IssueSubLots { get; private set; }
-        public List<StockLocationHistory> StockLocationHistories { get; private set; }
+        public Warehouse Warehouse { get; private set; } = null!;
+        public List<MaterialSubLot> MaterialSubLots { get; private set; } = null!;
+        public List<ReceiptSubLot> ReceiptSubLots { get; private set; } = null!;
+        public List<IssueSubLot> IssueSubLots { get; private set; } = null!;
+        public List<StockLocationHistory> StockLocationHistories { get; private set; } = null!;
 
         #endregion
 

@@ -14,11 +14,11 @@
         public string MaterialId { get; private set; }
         public string MaterialName { get; private set; }
         public string MaterialClassId { get; private set; }
-        public MaterialClass MaterialClass { get; private set; }
+        public MaterialClass MaterialClass { get; private set; } = null!;
         public List<MaterialProperty> Properties { get; private set; }
-        public List<MaterialLot> MaterialLots { get; private set; }
-        public List<ReceiptLot> ReceiptLots { get; private set; }
-        public List<IssueLot> IssueLots { get; private set; }
+        public List<MaterialLot> MaterialLots { get; private set; } = null!;
+        public List<ReceiptLot> ReceiptLots { get; private set; } = null!;
+        public List<IssueLot> IssueLots { get; private set; } = null!;
         public Material(string materialId, string materialName, string materialClassId)
         {
             MaterialId = materialId;

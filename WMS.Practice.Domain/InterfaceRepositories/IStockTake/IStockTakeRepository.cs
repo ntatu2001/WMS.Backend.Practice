@@ -6,7 +6,7 @@
         Task<List<StockTake>> GetAllStockTakeLotsAsync();
         Task<List<StockTake>> GetStockTakesWithTracking();
         Task<List<StockTake>> GetStockTakesByTimeRangeOption(DateTime start, DateTime end);
-        IQueryable<StockTake?> QueryAllStockTakes();
+        IQueryable<StockTake> QueryAllStockTakes();
         void Create(StockTake materialLotAdjustment);
         Task<bool> ExistsAsync(string stockTakeId);
         Task<bool> ExistsPendingStockTakeByLotNumberAsync(string lotNumber);

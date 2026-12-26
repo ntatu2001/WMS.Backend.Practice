@@ -59,7 +59,7 @@
         [HttpGet("GetStockLocationHistoriesByLocationId")]
         public async Task<IActionResult> GetStockLocationHistoriesByLocationId(string? locationId, DateTime? startTime, DateTime? endTime)
         {
-            var query = new GetLocationStorageHistoriesQuery(locationId, startTime, endTime);
+            var query = new GetLocationStorageHistoriesQuery(locationId!, startTime, endTime);
 
             return await RequestAsync(query);
         }

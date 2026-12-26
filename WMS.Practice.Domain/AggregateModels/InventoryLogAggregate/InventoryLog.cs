@@ -11,10 +11,10 @@
         public string Note { get; private set; }
 
         public string LotNumber { get; private set; }
-        public MaterialLot MaterialLot { get; private set; }
+        public MaterialLot MaterialLot { get; private set; } = null!;
 
         public string WarehouseId { get; private set; }
-        public Warehouse Warehouse { get; private set; }
+        public Warehouse Warehouse { get; private set; } = null!;
 
         public InventoryLog(string inventoryLogId, DateTime transactionDate, TransactionType transactionType, double previousQuantity, double changedQuantity, double afterQuantity, string lotNumber, string warehouseId, string note = "")
         {

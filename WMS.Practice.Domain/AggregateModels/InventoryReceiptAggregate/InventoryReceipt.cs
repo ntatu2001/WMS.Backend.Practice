@@ -6,11 +6,11 @@
         public DateTime ReceiptDate { get; private set; }
         public ReceiptStatus ReceiptStatus { get; private set; }
         public string SupplierId { get; private set; }
-        public Supplier Supplier { get; private set; }
+        public Supplier Supplier { get; private set; } = null!;
         public string EmployeeId { get; private set; }
-        public Employee Employee { get; private set; }
+        public Employee Employee { get; private set; } = null!;
         public string WarehouseId { get; private set; }
-        public Warehouse Warehouse { get; private set; }
+        public Warehouse Warehouse { get; private set; } = null!;
         public List<InventoryReceiptEntry> Entries { get; set; }
 
         public InventoryReceipt(string inventoryReceiptId, ReceiptStatus receiptStatus, DateTime receiptDate, string supplierId, string employeeId, string warehouseId)

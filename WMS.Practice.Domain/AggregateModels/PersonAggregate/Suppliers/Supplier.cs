@@ -7,7 +7,7 @@
         public string SupplierName { get; private set; }
         public string Address { get; private set; }
         public string ContactDetails { get; private set; }
-        public List<InventoryReceipt> InventoryReceipts { get; private set; }
+        public List<InventoryReceipt> InventoryReceipts { get; private set; } = null!;
 
         #endregion
 

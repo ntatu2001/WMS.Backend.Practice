@@ -5,10 +5,10 @@
         public string ReceiptLotId { get; private set; }
         public double ImportedQuantity { get; private set; }
         public LotStatus LotStatus { get; private set; }
-        public Material Material { get; private set; }
+        public Material Material { get; private set; } = null!;
         public string InventoryReceiptEntryId { get; private set; }
-        public InventoryReceiptEntry InventoryReceiptEntry { get; private set; }
-        public List<ReceiptSubLot> ReceiptSubLots { get; private set; } 
+        public InventoryReceiptEntry InventoryReceiptEntry { get; private set; } = null!;
+        public List<ReceiptSubLot> ReceiptSubLots { get; private set; } = null!; 
         public ReceiptLot(string receiptLotId, LotStatus lotStatus, double importedQuantity, string inventoryReceiptEntryId)
         {
             ReceiptLotId = receiptLotId;

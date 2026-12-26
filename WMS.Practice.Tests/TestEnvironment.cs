@@ -20,7 +20,7 @@ public static class TestEnvironment
     public static string ConnectionString =>
         Environment.GetEnvironmentVariable("WMS_TEST_CONNECTION") ?? DefaultConnection;
 
-    /// <summary>False only when no PostgreSQL server can be reached: the tests are then skipped.</summary>
+    /// <summary>False only when no PostgreSQL server can be reached outside CI: the tests are then skipped.</summary>
     public static bool IsAvailable => Setup.Value.Ok;
     public static string UnavailableReason => Setup.Value.Reason;
 
@@ -57,7 +57,11 @@ public static class TestEnvironment
         }
         catch (Exception ex)
         {
-            return (false, "PostgreSQL is not reachable: " + ex.Message, null);
+            // On a developer machine the tests are skipped. In CI that would pass without testing anything, so fail.
+            var inCi = string.Equals(Environment.GetEnvironmentVariable("CI"), "true", StringComparison.OrdinalIgnoreCase);
+            return inCi
+                ? (true, "", new InvalidOperationException("PostgreSQL is not reachable: " + ex.Message, ex))
+                : (false, "PostgreSQL is not reachable: " + ex.Message, null);
         }
 
         try

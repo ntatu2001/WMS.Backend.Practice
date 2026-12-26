@@ -88,7 +88,7 @@ namespace WMS.Practice.Application.Services.InventoryReports
                            count(*) OVER () AS total_matched
                     FROM loc_status
                     WHERE {string.Join(" AND ", where)}
-                    ORDER BY location_id
+                    ORDER BY location_id COLLATE "C"
                     LIMIT {take + 1}
                     """;
                 return Page(await session.QueryAsync<LocationRowDTO>(sql, p, ct), take);

@@ -7,7 +7,7 @@
         public string PropertyValue { get; set; }
         public UnitOfMeasure UnitOfMeasure { get; set; }
         public string MaterialLotId { get; set; }
-        public MaterialLot MaterialLot { get; set; }
+        public MaterialLot MaterialLot { get; set; } = null!;
 
         public MaterialLotProperty(string propertyId, string propertyName, string propertyValue, UnitOfMeasure unitOfMeasure, string materialLotId)
         {
