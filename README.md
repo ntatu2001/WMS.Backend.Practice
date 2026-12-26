@@ -41,7 +41,13 @@ ASP.NET Core 8, Entity Framework Core 8, PostgreSQL (Npgsql), MediatR (CQRS), Au
    cd WMS.Backend.Practice
    ```
 
-2. Check `ConnectionStrings:DefaultConnection` and the `Jwt` section in `WMS.Practice.APIs/appsettings.json`. Use your own signing key outside local development.
+2. Check `ConnectionStrings:DefaultConnection` in `WMS.Practice.APIs/appsettings.json`, then set your own JWT signing key (at least 32 bytes). It is a secret, so it is stored outside the repository and the API does not start without it.
+
+   ```bash
+   dotnet user-secrets set "Jwt:SigningKey" "<random secret>" --project WMS.Practice.APIs
+   ```
+
+   User secrets are read only in the Development environment. Elsewhere, set the `Jwt__SigningKey` environment variable.
 
 3. Create the database.
 
@@ -70,7 +76,7 @@ The `Dockerfile` at the repository root builds the API. Create a PostgreSQL data
 | Variable | Value |
 |---|---|
 | `ConnectionStrings__DefaultConnection` | `Host=<host>;Port=5432;Database=<database>;Username=<user>;Password=<password>`, using the values of the database. Npgsql does not accept the `postgresql://` URL form. |
-| `Jwt__SigningKey` | A new random secret of at least 32 characters. Do not reuse the key in `appsettings.json`. |
+| `Jwt__SigningKey` | A random secret of at least 32 bytes. The service does not start without it. |
 
 The database must have its tables **before** the service starts, because the application creates the roles on startup. Either restore a dump of an existing database with `pg_restore`, or run `dotnet ef database update` with `ConnectionStrings__DefaultConnection` set to the external address of the database.
 

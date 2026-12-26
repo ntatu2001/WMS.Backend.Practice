@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using WMS.Practice.Infrastructure;
@@ -37,6 +38,9 @@ public static class TestEnvironment
     {
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
         PreparePasswordFile();
+
+        // A throw-away signing key for this run: the API does not start without one.
+        Environment.SetEnvironmentVariable("Jwt__SigningKey", Convert.ToBase64String(RandomNumberGenerator.GetBytes(48)));
 
         var test = new NpgsqlConnectionStringBuilder(ConnectionString);
         if (test.Database is null || !test.Database.EndsWith("_Test", StringComparison.Ordinal))
