@@ -43,7 +43,7 @@ namespace WMS.Practice.Application.Services.InventoryReports
                            st."AdjustedQuantity" - st."PreviousQuantity" AS difference,
                            st."Reason" AS reason, st."Status" AS status, st."Type" AS type, st."Note" AS note,
                            emp."EmployeeName" AS employee,
-                           (SELECT string_agg(ssl."LocationId" || ': ' || ssl."QuantityDifference"::text, '; ' ORDER BY ssl."LocationId")
+                           (SELECT string_agg(ssl."LocationId" || ': ' || ssl."QuantityDifference"::text, '; ' ORDER BY ssl."LocationId" COLLATE "C")
                             FROM "StockTakeSubLots" ssl WHERE ssl."StockTakeId" = st."StockTakeId") AS difference_by_location,
                            count(*) OVER () AS total_matched
                     {from_}
