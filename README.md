@@ -80,6 +80,19 @@ The `Dockerfile` at the repository root builds the API. Create a PostgreSQL data
 
 The database must have its tables **before** the service starts, because the application creates the roles on startup. Either restore a dump of an existing database with `pg_restore`, or run `dotnet ef database update` with `ConnectionStrings__DefaultConnection` set to the external address of the database.
 
+### Automatic deploys
+
+Set these in the settings of the Web Service:
+
+| Setting | Value | Effect |
+|---|---|---|
+| Auto-Deploy | `After CI Checks Pass` | A commit on `main` is deployed only when its GitHub checks succeed. |
+| Health Check Path | `/health` | A new version receives traffic only after it answers, and an instance that stops answering is restarted. |
+
+`GET /health` needs no token and returns `Healthy`. It shows that the API is running, not that the database is reachable.
+
+Migrations are **not** applied by a deploy. Before merging a change that adds one, back up the database with `pg_dump`, then run `dotnet ef database update` against it.
+
 Notes:
 
 - Swagger is only available in the Development environment.

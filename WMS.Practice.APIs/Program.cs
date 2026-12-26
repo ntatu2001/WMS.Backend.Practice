@@ -153,6 +153,8 @@ namespace WMS.Practice.APIs
 
             builder.Services.AddControllers();
 
+            builder.Services.AddHealthChecks();
+
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(options =>
@@ -237,6 +239,10 @@ namespace WMS.Practice.APIs
             app.UseAuthorization();
 
             app.MapControllers();
+
+            // Polled by the hosting platform (Render) to decide whether an instance can serve traffic.
+            // Anonymous, and it does not query the database, so a database outage does not restart the service.
+            app.MapHealthChecks("/health").AllowAnonymous();
 
             app.MapHub<OverviewHub>("/WarehouseAPI/hubs/overview").RequireCors("WmsCors");
 
