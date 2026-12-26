@@ -419,3 +419,6 @@ FodyWeavers.xsd
 
 # PostgreSQL password file
 pgpass.conf
+
+# Database dumps contain user data and must never be committed
+DB_Backups/
